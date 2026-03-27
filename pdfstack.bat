@@ -1,13 +1,15 @@
 @ECHO OFF
+REM pdfstacker Windows launcher
+REM Activates the conda base environment and runs stack.py.
+REM
+REM Usage:
+REM   pdfstack.bat <input.pdf> <output.pdf> <percent> [--skip-pages N,M,...]
+REM
+REM Example:
+REM   pdfstack.bat paper.pdf paper_mobile.pdf 50
+REM   pdfstack.bat paper.pdf paper_mobile.pdf 50 --skip-pages 3,7
+
 SET scriptdir=%~dp0
 
-SET infile=%1
-SET outfile=%2
-SET percent=%3
-
-SHIFT
-SHIFT
-SHIFT
-
 call conda activate base
-call python "%scriptdir%stack.py" %infile% %outfile% %percent%
+call python "%scriptdir%stack.py" %*

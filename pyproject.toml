@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "pdfstacker"
+version = "0.1.0"
+description = "Split two-column PDFs into single-column format for mobile reading"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyPDF2>=3.0.0"]
+
+[project.scripts]
+pdfstacker = "stack:main"
